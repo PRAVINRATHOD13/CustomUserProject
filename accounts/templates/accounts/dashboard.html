@@ -1,0 +1,248 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>User Dashboard</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css"
+          rel="stylesheet">
+</head>
+
+<body class="bg-light">
+
+    <!-- Navbar -->
+    <nav class="navbar navbar-dark bg-primary shadow-sm">
+        <div class="container">
+
+            <a class="navbar-brand fw-bold" href="{% url 'dashboard' %}">
+                My Dashboard
+            </a>
+
+            <!-- Secure Logout -->
+            <form method="POST" action="{% url 'logout' %}">
+                {% csrf_token %}
+
+                <button type="submit" class="btn btn-light">
+                    Logout
+                </button>
+            </form>
+
+        </div>
+    </nav>
+
+
+    <div class="container py-5">
+
+        <!-- Messages -->
+        {% if messages %}
+
+            {% for message in messages %}
+
+                <div class="alert
+                    {% if message.tags == 'error' %}alert-danger
+                    {% elif message.tags == 'success' %}alert-success
+                    {% elif message.tags == 'warning' %}alert-warning
+                    {% else %}alert-info{% endif %}
+                    alert-dismissible fade show"
+                    role="alert">
+
+                    {{ message }}
+
+                    <button type="button"
+                            class="btn-close"
+                            data-bs-dismiss="alert"
+                            aria-label="Close">
+                    </button>
+
+                </div>
+
+            {% endfor %}
+
+        {% endif %}
+
+
+        <!-- Dashboard Card -->
+        <div class="card shadow border-0 rounded-4">
+
+            <div class="card-body p-4 p-md-5 text-center">
+
+                <h2 class="fw-bold mb-2">
+                    Welcome, {{ request.user.username }}!
+                </h2>
+
+                <p class="text-success">
+                    You are successfully logged in.
+                </p>
+
+                <hr class="my-4">
+
+
+                <!-- Profile Picture -->
+                <div class="mb-4">
+
+                    {% if request.user.profile_picture %}
+
+                        <img
+                            src="{{ request.user.profile_picture.url }}"
+                            alt="Profile Picture"
+                            width="150"
+                            height="150"
+                            class="rounded-circle border shadow-sm"
+                            style="object-fit: cover;">
+
+                    {% else %}
+
+                        <div class="rounded-circle bg-secondary text-white d-flex align-items-center justify-content-center mx-auto"
+                             style="width: 150px; height: 150px;">
+
+                            <span class="fs-5">No Photo</span>
+
+                        </div>
+
+                    {% endif %}
+
+                </div>
+
+
+                <!-- User Information -->
+                <h5 class="fw-bold mb-3">
+                    User Information
+                </h5>
+
+                <div class="table-responsive">
+
+                    <table class="table table-bordered text-start align-middle">
+
+                        <tbody>
+
+                            <tr>
+                                <th class="bg-light">Username</th>
+                                <td>{{ request.user.username }}</td>
+                            </tr>
+
+                            <tr>
+                                <th class="bg-light">Email</th>
+                                <td>{{ request.user.email }}</td>
+                            </tr>
+
+                            <tr>
+                                <th class="bg-light">Phone</th>
+                                <td>{{ request.user.phone|default:"Not Provided" }}</td>
+                            </tr>
+
+                            <tr>
+                                <th class="bg-light">City</th>
+                                <td>{{ request.user.city|default:"Not Provided" }}</td>
+                            </tr>
+
+                            <tr>
+                                <th class="bg-light">Email Verification</th>
+
+                                <td>
+                                    {% if request.user.email_verified %}
+
+                                        <span class="badge bg-success">
+                                            Verified
+                                        </span>
+
+                                    {% else %}
+
+                                        <span class="badge bg-warning text-dark">
+                                            Not Verified
+                                        </span>
+
+                                    {% endif %}
+                                </td>
+                            </tr>
+
+                        </tbody>
+
+                    </table>
+
+                </div>
+
+
+                <hr class="my-4">
+
+
+                <!-- Account Management -->
+                <h5 class="fw-bold mb-3">
+                    Account Management
+                </h5>
+
+                <div class="d-flex flex-wrap justify-content-center gap-2">
+
+                    <a href="{% url 'update_profile' %}"
+                       class="btn btn-primary">
+                        Edit Profile
+                    </a>
+
+                    <a href="{% url 'upload_profile_picture' %}"
+                       class="btn btn-success">
+                        Upload Profile Picture
+                    </a>
+
+                    <a href="{% url 'change_password' %}"
+                       class="btn btn-warning">
+                        Change Password
+                    </a>
+
+                    <a href="{% url 'account_settings' %}"
+                       class="btn btn-info">
+                        Account Settings
+                    </a>
+
+                    <a href="{% url 'delete_account' %}"
+                       class="btn btn-danger">
+                        Delete My Account
+                    </a>
+
+                </div>
+
+
+                <!-- Staff and Admin Management -->
+                {% if request.user.is_staff and perms.accounts.view_customuser %}
+
+                    <hr class="my-4">
+
+                    <h5 class="fw-bold mb-3">
+                        User Administration
+                    </h5>
+
+                    <div class="d-flex flex-wrap justify-content-center gap-2">
+
+                        <a href="{% url 'user_list' %}"
+                           class="btn btn-info">
+                            User Management
+                        </a>
+
+                        <a href="{% url 'admin_dashboard' %}"
+                           class="btn btn-dark">
+                            Admin Dashboard
+                        </a>
+
+                    </div>
+
+                {% endif %}
+
+            </div>
+
+        </div>
+
+
+        <p class="text-center text-muted small mt-4">
+            Custom User Management System
+        </p>
+
+    </div>
+
+
+    <!-- Bootstrap JavaScript -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
+
+</body>
+</html>

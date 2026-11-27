@@ -1,0 +1,15 @@
+
+Hello {{ user.username }},
+
+Thank you for registering with Custom User Management System!
+
+Please verify your email address by clicking the link below:
+
+{{ protocol }}://{{ domain }}{% url 'email_verification_confirm' uidb64=uid token=token %}
+
+Email verification is required to activate access to your account.
+
+If you did not create this account, please ignore this email.
+
+Thank you,
+Custom User Management System

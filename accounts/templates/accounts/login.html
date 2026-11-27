@@ -1,0 +1,177 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>User Login</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css"
+          rel="stylesheet">
+</head>
+
+<body class="bg-light">
+
+<div class="container min-vh-100 d-flex align-items-center justify-content-center py-4">
+
+    <div class="row justify-content-center w-100">
+
+        <div class="col-md-6 col-lg-5">
+
+            <div class="card shadow border-0 rounded-4">
+
+                <div class="card-header bg-primary text-white text-center py-4 rounded-top-4">
+
+                    <h3 class="mb-1">User Login</h3>
+
+                    <p class="mb-0">Welcome back! Please login to your account.</p>
+
+                </div>
+
+                <div class="card-body p-4">
+
+                    <!-- Messages -->
+                    {% if messages %}
+
+                        {% for message in messages %}
+
+                            <div class="alert
+                                {% if message.tags == 'error' %}alert-danger
+                                {% elif message.tags == 'success' %}alert-success
+                                {% elif message.tags == 'warning' %}alert-warning
+                                {% else %}alert-info{% endif %}
+                                alert-dismissible fade show"
+                                role="alert">
+
+                                {{ message }}
+
+                                <button type="button"
+                                        class="btn-close"
+                                        data-bs-dismiss="alert"
+                                        aria-label="Close">
+                                </button>
+
+                            </div>
+
+                        {% endfor %}
+
+                    {% endif %}
+
+
+                    <!-- Login Form -->
+                    <form method="POST">
+
+                        {% csrf_token %}
+
+                        <div class="mb-3">
+
+                            <label class="form-label fw-semibold">
+                                Username
+                            </label>
+
+                            <input type="text"
+                                   name="username"
+                                   class="form-control"
+                                   placeholder="Enter username"
+                                   autocomplete="username"
+                                   required>
+
+                        </div>
+
+
+                        <div class="mb-3">
+
+                            <label class="form-label fw-semibold">
+                                Password
+                            </label>
+
+                            <input type="password"
+                                   name="password"
+                                   class="form-control"
+                                   placeholder="Enter password"
+                                   autocomplete="current-password"
+                                   required>
+
+                        </div>
+
+
+                        <button type="submit"
+                                class="btn btn-primary w-100 py-2">
+
+                            Login
+
+                        </button>
+
+                    </form>
+
+
+                    <!-- Forgot Password -->
+                    <div class="text-center mt-3">
+
+                        <a href="{% url 'password_reset' %}"
+                           class="text-decoration-none">
+
+                            Forgot Password?
+
+                        </a>
+
+                    </div>
+
+
+                    <!-- Resend Verification -->
+                    <div class="text-center mt-3">
+
+                        <a href="{% url 'resend_verification' %}"
+                           class="text-decoration-none">
+
+                            Didn't receive verification email?
+
+                            <br>
+
+                            Resend Verification Email
+
+                        </a>
+
+                    </div>
+
+
+                    <hr class="my-4">
+
+
+                    <!-- Register Link -->
+                    <p class="text-center mb-0">
+
+                        Don't have an account?
+
+                        <a href="{% url 'register' %}"
+                           class="fw-semibold text-decoration-none">
+
+                            Register
+
+                        </a>
+
+                    </p>
+
+                </div>
+
+            </div>
+
+            <p class="text-center text-muted mt-3 small">
+
+                Custom User Management System
+
+            </p>
+
+        </div>
+
+    </div>
+
+</div>
+
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
+
+</body>
+</html>
